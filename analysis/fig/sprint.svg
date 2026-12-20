@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="270" font-family="Helvetica,Arial" font-size="15">
+<text x="10" y="26" font-size="17" font-weight="bold">Sprint Sim: обсуждение сближает агентов, точность почти не растёт</text>
+<text x="110" y="56" font-weight="bold">Разнообразие ответов</text>
+<text x="470" y="56" font-weight="bold">Ошибка команды (квадрат)</text>
+<rect x="110" y="185.7764705882353" width="70" height="29.2235294117647" fill="#4a6fa5"/>
+<text x="145" y="180.7764705882353" text-anchor="middle">2.07</text>
+<text x="145" y="235" text-anchor="middle" font-size="13">до</text>
+<rect x="210" y="200.88235294117646" width="70" height="14.117647058823529" fill="#c0392b"/>
+<text x="245" y="195.88235294117646" text-anchor="middle">1.00</text>
+<text x="245" y="235" text-anchor="middle" font-size="13">после</text>
+<rect x="470" y="101.35294117647058" width="70" height="113.64705882352942" fill="#4a6fa5"/>
+<text x="505" y="96.35294117647058" text-anchor="middle">8.05</text>
+<text x="505" y="235" text-anchor="middle" font-size="13">до</text>
+<rect x="570" y="103.7529411764706" width="70" height="111.2470588235294" fill="#c0392b"/>
+<text x="605" y="98.7529411764706" text-anchor="middle">7.88</text>
+<text x="605" y="235" text-anchor="middle" font-size="13">после</text>
+<text x="10" y="262" font-size="12" fill="#666">Разложение Пейджа: ошибка команды = средняя ошибка агента − разнообразие.</text></svg>

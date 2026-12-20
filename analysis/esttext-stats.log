@@ -1,0 +1,11 @@
+## study, label real: n 400; error old 0.671, final 0.615; G = -0.056 [-0.108, -0.004]
+## study, label first_sp: n 400; error old 0.671, final 0.675; G = +0.004 [-0.049, +0.058]
+   change 20-50%: n 204, G -0.028
+   change over 50%: n 192, G -0.084
+   points changed after estimation: 22%, mean |log2(final/first)| 0.271
+## replication, label real: n 300; error old 0.710, final 0.670; G = -0.040 [-0.097, +0.017]
+## replication, label first_sp: n 300; error old 0.700, final 0.713; G = +0.013 [-0.043, +0.069]
+   change 20-50%: n 162, G +0.003
+   change over 50%: n 127, G -0.068
+   points changed after estimation: 17%, mean |log2(final/first)| 0.210
+H-B: NO-GO (final text helps the model)

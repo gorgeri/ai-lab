@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="280" font-family="Helvetica,Arial" font-size="15">
+<text x="10" y="26" font-size="17" font-weight="bold">Сильная модель: ошибки ещё более одинаковые, точнее она не стала</text>
+<text x="50" y="58" font-weight="bold">Корреляция ошибок 5 повторов</text>
+<text x="420" y="58" font-weight="bold">Ошибка 5 повторов (меньше = лучше)</text>
+<rect x="70" y="98.2" width="80" height="121.8" fill="#9e9e9e"/>
+<text x="110" y="92.2" text-anchor="middle">0.87</text>
+<text x="110" y="240" text-anchor="middle" font-size="13">DeepSeek</text>
+<rect x="190" y="85.6" width="80" height="134.4" fill="#4a6fa5"/>
+<text x="230" y="79.6" text-anchor="middle">0.96</text>
+<text x="230" y="240" text-anchor="middle" font-size="13">Sonnet 5.5</text>
+<rect x="450" y="102.96000000000001" width="80" height="117.03999999999999" fill="#9e9e9e"/>
+<text x="490" y="96.96000000000001" text-anchor="middle">0.627</text>
+<text x="490" y="240" text-anchor="middle" font-size="13">DeepSeek</text>
+<rect x="570" y="101.84" width="80" height="118.16" fill="#4a6fa5"/>
+<text x="610" y="95.84" text-anchor="middle">0.633</text>
+<text x="610" y="240" text-anchor="middle" font-size="13">Sonnet 5.5</text>
+<text x="10" y="270" font-size="12" fill="#666">Те же 450 задач TAWOS, те же подсказки. Разница в точности не обнаружена.</text></svg>

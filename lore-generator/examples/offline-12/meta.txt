@@ -1,0 +1,5 @@
+n=12
+role=программист
+seed=1
+mode=offline
+model=-

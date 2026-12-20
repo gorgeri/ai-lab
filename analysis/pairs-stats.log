@@ -1,0 +1,11 @@
+## study: pairs 321, with both answers 321
+- team d 0.321, model m 0.280, T1 t 0.302; d - m = +0.040 [-0.037, +0.115]
+- error on pair tasks: model 0.545, T1 0.698; T1 - model = +0.153 [+0.068, +0.238] -> FAIL
+- second-human baseline: twin label as estimate, mean error 0.321 vs model 0.545
+- audit: pairs with d >= 1: 49; model agrees with itself (<= 0.5) on 31; sides with the label of the later task in 71%
+## replication: pairs 149, with both answers 149
+- team d 0.373, model m 0.453, T1 t 0.415; d - m = -0.080 [-0.204, +0.046]
+- error on pair tasks: model 0.532, T1 0.717; T1 - model = +0.186 [+0.092, +0.282] -> FAIL
+- second-human baseline: twin label as estimate, mean error 0.373 vs model 0.532
+- audit: pairs with d >= 1: 29; model agrees with itself (<= 0.5) on 12; sides with the label of the later task in 42%
+H-A: NO-GO

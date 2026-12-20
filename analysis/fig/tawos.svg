@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="350" font-family="Helvetica,Arial" font-size="15">
+<text x="10" y="26" font-size="17" font-weight="bold">DeepSeek, 450 задач TAWOS: средняя ошибка (меньше = лучше)</text>
+<text x="260" y="73.4" text-anchor="end">Без модели (медиана 8 примеров)</text>
+<rect x="270" y="50" width="346.14999999999986" height="36" fill="#9e9e9e"/>
+<text x="622.1499999999999" y="73.4">0.711</text>
+<text x="260" y="123.4" text-anchor="end">1 агент</text>
+<rect x="270" y="100" width="223.60000000000002" height="36" fill="#4a6fa5"/>
+<text x="499.6" y="123.4">0.654</text>
+<text x="260" y="173.4" text-anchor="end">5 повторов, медиана</text>
+<rect x="270" y="150" width="165.54999999999995" height="36" fill="#4a6fa5"/>
+<text x="441.54999999999995" y="173.4">0.627</text>
+<text x="260" y="223.4" text-anchor="end">Лидер над 5 повторами</text>
+<rect x="270" y="200" width="187.04999999999995" height="36" fill="#4a6fa5"/>
+<text x="463.04999999999995" y="223.4">0.637</text>
+<text x="260" y="273.4" text-anchor="end">5 агентов с лором</text>
+<rect x="270" y="250" width="264.45000000000005" height="36" fill="#c0392b"/>
+<text x="540.45" y="273.4">0.673</text>
+<text x="270.0" y="317" text-anchor="middle" font-size="12" fill="#666">0.55</text>
+<text x="377.4999999999999" y="317" text-anchor="middle" font-size="12" fill="#666">0.60</text>
+<text x="485.0" y="317" text-anchor="middle" font-size="12" fill="#666">0.65</text>
+<text x="592.4999999999998" y="317" text-anchor="middle" font-size="12" fill="#666">0.70</text>
+<text x="700.0" y="317" text-anchor="middle" font-size="12" fill="#666">0.75</text>
+<text x="270" y="337" font-size="12" fill="#666">Ось начинается с 0.55. Ошибка 1 = оценка вдвое мимо.</text></svg>

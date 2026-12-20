@@ -1,0 +1,4 @@
+seed 2: error raw 0.596, ORACLE monotone map of model 0.528, T1 0.721, oracle monotone map of T1 0.668
+   per-project Spearman 0.54 (sd 0.10), Pearson 0.53; pair accuracy, any label difference 0.716 (Shetty-comparable)
+seed 3: error raw 0.627, ORACLE monotone map of model 0.565, T1 0.773, oracle monotone map of T1 0.703
+   per-project Spearman 0.54 (sd 0.10), Pearson 0.50; pair accuracy, any label difference 0.736 (Shetty-comparable)

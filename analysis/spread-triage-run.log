@@ -1,0 +1,45 @@
+# Discovery (seed 1), no decision
+
+## DeepSeek B (n=450)
+- D (high - low spread half) = +0.205 [+0.079, +0.330]; low half 0.524, high half 0.730, all 0.627
+- within-value D = +0.213 [+0.074, +0.309] (groups [44, 33, 151, 124, 90])
+- no-model score r = |log2(group/T1)|: D_r = +0.191 (spread +0.205)
+- Spearman(s, error) = +0.173
+- s = 0 share 33%, their error 0.432
+- low half: group 0.524 vs T1 0.658
+- risk-coverage: 25% 0.451, 50% 0.537, 75% 0.605, 100% 0.627
+
+## Sonnet B (n=450)
+- D (high - low spread half) = +0.045 [-0.085, +0.144]; low half 0.610, high half 0.655, all 0.633
+- within-value D = +0.029 [-0.081, +0.142] (groups [126, 103, 122, 35, 54])
+- no-model score r = |log2(group/T1)|: D_r = +0.143 (spread +0.045)
+- Spearman(s, error) = +0.116
+- s = 0 share 77%, their error 0.618
+- low half: group 0.610 vs T1 0.696
+- risk-coverage: 25% 0.763, 50% 0.587, 75% 0.615, 100% 0.633
+
+## Sonnet P (personas) (n=450)
+- D (high - low spread half) = +0.085 [-0.012, +0.219]; low half 0.603, high half 0.688, all 0.646
+- within-value D = +0.084 [-0.034, +0.193] (groups [117, 114, 125, 41, 41])
+- no-model score r = |log2(group/T1)|: D_r = +0.168 (spread +0.085)
+- Spearman(s, error) = +0.105
+- s = 0 share 53%, their error 0.594
+- low half: group 0.603 vs T1 0.609
+- risk-coverage: 25% 0.543, 50% 0.587, 75% 0.639, 100% 0.646
+
+# Confirmation (seed 2), decision
+
+## six Claude answers (n=450)
+- D (high - low spread half) = -0.000 [-0.108, +0.114]; low half 0.558, high half 0.558, all 0.558
+- within-value D = +0.013 [-0.099, +0.112] (groups [102, 59, 91, 35, 154])
+- no-model score r = |log2(group/T1)|: D_r = +0.150 (spread -0.000)
+- Spearman(s, error) = +0.067
+- s = 0 share 23%, their error 0.465
+- low half: group 0.558 vs T1 0.704 vs single c1 0.581
+- risk-coverage: 25% 0.504, 50% 0.563, 75% 0.567, 100% 0.558
+- rule 1 FAIL, rule 2 FAIL, rule 3 FAIL -> NO-GO
+## seed 3, c1: D_r = +0.085 [-0.034, +0.207]; low half 0.584, high half 0.669; r = 0 share 28%
+   within-value D_r = +0.044 [-0.058, +0.170] (groups [117, 126, 96, 35, 65])
+   -> NO-GO
+## seed 3, k16: D_r = +0.058 [-0.062, +0.177]; low half 0.584, high half 0.642; r = 0 share 29%
+   within-value D_r = +0.033 [-0.062, +0.163] (groups [125, 97, 104, 72, 43])

@@ -1,0 +1,14 @@
+## seed 2 (primary): pairs 5332; concordance model 0.794 (0.7469626684338414, 0.8362877997914494), T1 0.605, T_sim 0.595; model - T_sim +0.199 [+0.127, +0.266]
+## seed 3 (replication): pairs 5694; concordance model 0.799 (0.7463335607094134, 0.8457837220681781), T1 0.584, T_sim 0.593; model - T_sim +0.206 [+0.132, +0.280]
+H-R: GO
+
+## conformal: plain q = 1.000 log2 (x/÷ 2.00); coverage on seed 3 0.833
+- adaptive: coverage 0.764, mean width 1.165 vs plain 1.000 (-17% narrower)
+- model's own stated range: coverage 0.829 on 450 tasks
+   DM: plain coverage 0.84
+   DNN: plain coverage 0.91
+   EVG: plain coverage 0.92
+   MULE: plain coverage 0.72
+   TIMOB: plain coverage 0.72
+   TISTUD: plain coverage 0.89
+H-C: NO-GO

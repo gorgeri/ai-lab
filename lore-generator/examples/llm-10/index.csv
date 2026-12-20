@@ -1,0 +1,11 @@
+id,name,experience,burned,style,conscientiousness,anxiety,diet,stance,words,placebo_words
+001,Тимур,2,no,pessimist,high,high,none,pragmatist,174,172
+002,Глеб,2,no,neutral,low,low,blogs,skeptic,191,198
+003,Денис,8,no,optimist,high,low,blogs,pragmatist,159,189
+004,Ольга,8,yes,neutral,low,high,docs,devil,180,174
+005,Дарья,2,no,optimist,low,high,none,skeptic,184,188
+006,Денис,8,no,neutral,low,low,blogs,devil,193,175
+007,Артём,8,yes,optimist,high,high,postmortems,devil,168,173
+008,Елена,15,yes,pessimist,low,low,docs,pragmatist,175,199
+009,Вера,15,yes,neutral,high,low,postmortems,pragmatist,200,191
+010,Алексей,15,yes,pessimist,high,high,none,skeptic,184,174

@@ -1,0 +1,5 @@
+## seed 3: error c1 0.627, anchor 0.589, T1 0.773; D = +0.038 [-0.007, +0.082]; parse failures 0; k=0 47, k=8 13
+   ordering 2+ steps: c1 0.799, anchor 0.818; any difference: c1 0.737, anchor 0.754
+## seed 2: error c1 0.596, anchor 0.623, T1 0.721; D = -0.027 [-0.073, +0.018]; parse failures 0; k=0 33, k=8 7
+   ordering 2+ steps: c1 0.794, anchor 0.812; any difference: c1 0.716, anchor 0.733
+H-A: NO-GO

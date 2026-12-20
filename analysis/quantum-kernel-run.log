@@ -1,0 +1,5 @@
+## seed 2 (primary): n 450; error quantum 0.739, classical RBF 0.733, LLM 0.596, T1 0.721; D = -0.006 [-0.033, +0.022]
+   ordering concordance: quantum 0.638, classical 0.682, LLM 0.794
+## seed 3 (replication): n 450; error quantum 0.731, classical RBF 0.719, LLM 0.627, T1 0.773; D = -0.012 [-0.040, +0.015]
+   ordering concordance: quantum 0.619, classical 0.658, LLM 0.799
+H-Q: NO-GO

@@ -1,0 +1,302 @@
+[
+ {
+  "id": "MULE:860",
+  "title": "Required pojos are marked as optional on XSD if not instantiable",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "TIMOB:3028",
+  "title": "Android: TableView : java.lang.NullPointerException: Attempt to invoke virtual method 'boolean java.util.HashMap.containsKey(java.lang.Object)' on a null object reference",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "DNN:243",
+  "title": "Google Analytics URL Parameter does nothing",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "TISTUD:1200",
+  "title": "Studio: Code changes in app.js are not being reflected in simulator",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "DNN:1163",
+  "title": "update platform to support an edition specific list of templates",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "MULE:2185",
+  "title": "email config elements should have the -config suffix",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "DNN:1631",
+  "title": "PB Pages: Page Created with Open link in New Window Broken",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "DNN:213",
+  "title": "SI: 401 error uploading profile picture for new account",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "MULE:1502",
+  "title": "SDK: Inconsistent behavior when injecting a tlsContext in a pojo",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "EVG:1746",
+  "title": "Updating the \"ref\" field for a module has no effect in a patch build",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "DM:1530",
+  "title": "Implement Target Panel resolve option  (ned then simbad or simbad then ned)",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "EVG:369",
+  "title": "Add individual task execution data support in the REST v2 API",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "DNN:886",
+  "title": "Profile page alignment is whacked in 7.3.0",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "TIMOB:2888",
+  "title": "Windows: Mocha test Titanium.UI.Layout centerXPrecedence test failure",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "MULE:1407",
+  "title": "Email: Remove the EmailIdConsumerExecutor.",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "DM:2655",
+  "title": "Upgrade psutil to version 5",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "TIMOB:246",
+  "title": "iOS: Tableview shifting after 1.8.2 update",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "DM:4302",
+  "title": "Fix information exchange between ATArchiver and ArchiveController",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "TISTUD:1458",
+  "title": "\"Remove Node.ACS App\" message when terminating a Node.ACS debug session",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "EVG:447",
+  "title": "`go test` failure shown when negative time printed",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "DNN:1973",
+  "title": "Social: Groups: Community> Groups menu item, displays a sub-menu with faulty behavior, while this sub-menu should not exist",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "TIMOB:2765",
+  "title": "iOS: Add Support for Document Picker",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "TISTUD:1576",
+  "title": "Add diagnostic tests for troubleshooting npm configuration issues",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "EVG:1960",
+  "title": "Set up golangci-lint",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "DM:3981",
+  "title": "Fix jointcal handling of coordinate errors",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "EVG:2509",
+  "title": "Virtual-workstations are terminated shortly after provisioning completes",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "DM:813",
+  "title": "assembleCoadd broken",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "MULE:2931",
+  "title": "ConfigReference String parameter is not lazy initialized properly",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "TIMOB:1638",
+  "title": "tintColor for Android ImageView",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "TISTUD:2275",
+  "title": "Studio Installer: Appc CLI installation text is different point size in mac installer",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "TIMOB:3628",
+  "title": "Windows: Layout does not match with view size property",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "TIMOB:764",
+  "title": "Android: support for android:lines and android:maxLines",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "DNN:816",
+  "title": "Improve Login Performance - Glimpse Analysis",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "TISTUD:1900",
+  "title": "Studio freezes  when trying to log back into Studio after proxy server is set",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "TIMOB:283",
+  "title": "iOS: getVisible() / getEnabled() functions could return null value",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "DNN:713",
+  "title": "SI: Exceptions thrown when indexing if old user profiles are missing",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "DNN:1183",
+  "title": "Move PageOutput Caching provider to platform",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "DM:3125",
+  "title": "Fix for PreFlight needed after schema migration",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "DM:5052",
+  "title": "Present DM Status at  LSSTC Board meeting",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "MULE:787",
+  "title": "Users should not be forced to use @Parameter to expose pojo fields",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "EVG:107",
+  "title": "remove or revive Digital Ocean Host Provider",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "DM:4544",
+  "title": "Bump OpenSplice version from 6.4.1 to 6.9",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "DM:4840",
+  "title": "Change configurations path",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "DM:241",
+  "title": "Create suite of Dockerfiles / docker images for LSST Stack for ubuntu, CentOS",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "DNN:1990",
+  "title": "When \"Enable Localized Settings\" on Site Settings, it is not reflected on pages unless you refresh the page",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "DM:345",
+  "title": "Define JSON Results for Data Access Services",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "TIMOB:1420",
+  "title": "Windows: Improve compile time of WindowsNativeModuleLoader for Native API access",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "DNN:880",
+  "title": "refactor tags logic so encoding occurs at the API level and not control level",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "TIMOB:334",
+  "title": "iOS: TableView scrolls back to focused text field on scroll end",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ },
+ {
+  "id": "TIMOB:368",
+  "title": "Android: Layout resources in res/layout/filename.xml no longer work",
+  "answer": "UNKNOWN",
+  "jaccard": 0.0
+ }
+]

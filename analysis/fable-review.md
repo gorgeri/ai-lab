@@ -1,0 +1,86 @@
+# Fact-check review (2026-12-02)
+
+Scope: `RESEARCHER-BRIEF.ru.md`, `analysis/leader-result.md` + `analysis/prereg-leader-2026-12-02.md`, `analysis/lit-notes.md`, `analysis/oss-pr-draft.md`, `analysis/phd-paths.md`.
+
+How it was checked:
+- Main run and leader run recomputed from `lore-generator/runs/eval-20261202-180921.jsonl` and `lore-generator/runs/leader-20261202-212943.jsonl` with `lore.leader.errors`, `lore.stats.compare` (10000 resamples, seed 1) and `lore.evalrun.score`.
+- `analysis/traits.py` and `analysis/page.py` rerun (Sprint Sim data: `~/Projects/lore-lab/runs/sprint-full-*/sprint_results.json`).
+- inspect_ai: `git log`, `git diff HEAD~1`, `gh issue view 6651`, issue timeline, `gh pr view/diff 5700`, tests rerun with `.venv/bin/python -m pytest`, independent 400k-string regex fuzz.
+- Web pages fetched: export.arxiv.org for 2504.13171, 2308.00352, 2606.00820, 2411.00640; jasss.org/5/3/2.html; Kleinberg book page; ELLIS call 2026; UW IRK page.
+- Skipped as instructed: the `SLEEP_PLACEHOLDER` line and the "сон" source row.
+
+Totals: 19 CONFIRMED problems (2 high, 9 medium, 8 low), 30 OK checks.
+
+## Findings
+
+| # | file:line | claim | finding | severity | suggested fix | verdict |
+|---|---|---|---|---|---|---|
+| 1 | RESEARCHER-BRIEF.ru.md:11, :14 | "Ошибка считается как \|log2\|. Модель deepseek-v4.1-flash." stated once for all of "Что уже сделано", then item 2 uses Sprint Sim | Sample mixing. Item 2 does say "отдельная выборка, 4 проекта", but the Sprint Sim numbers also come from a different team (3x `deepseek/deepseek-v4-flash` + 2x `qwen/qwen3.8-flash`, temperature 0.7, lore personas; see `lore-lab/SPRINT-DECISION.md:6`) and a different metric (`page.py` uses squared error in raw story points, not \|log2\|). The header line makes the reader assume one model and one metric. | high | Either say in item 2 "другие модели (deepseek-v4-flash + qwen3.8-flash), ошибка в story points", or replace with the same-sample numbers from the 450-task run, which I computed: pairwise correlation of signed log2 errors B 0.87, П 0.87, Л 0.86; n_eff = 5/(1+4ρ) = 1.11-1.12. | CONFIRMED problem |
+| 2 | RESEARCHER-BRIEF.ru.md:21 | "Лор и роли не снижают [корреляцию ошибок]." | Contradicts own sources. `DIGEST-2026-12-02.ru.md:13` says lore lowers the correlation 0.82 -> 0.76 (page.py rerun: S3n r1 0.82, S3 r1 0.76; n_eff 1.17 -> 1.24). On the 450 tasks lore lowers it 0.872 -> 0.862. So lore lowers it a little, not "не снижают". "Роли" were never tested in any file I found. | high | "Лор снижает корреляцию лишь немного (0.82 -> 0.76 в Sprint Sim; 0.87 -> 0.86 на 450 задачах). Роли не проверялись." | CONFIRMED problem |
+| 3 | RESEARCHER-BRIEF.ru.md:14 | "Это примерно 1.2 независимых голоса из пяти." | page.py gives n_eff 1.06-1.24 over the same rows that give ρ 0.76-0.93. 1.2 is the top of the range (before discussion 1.17-1.24, after 1.06-1.12). The digest (line 12) says 1.1-1.2. | medium | "примерно 1.1-1.2". | CONFIRMED problem |
+| 4 | RESEARCHER-BRIEF.ru.md:14 | "Обсуждение делает каждого агента точнее, но на столько же снижает разнообразие ..., поэтому команда не выигрывает." | Numbers match (S3: individual 10.12 -> 8.88, diversity 2.07 -> 1.00, team 8.05 -> 7.88; S2 8.69 -> 8.71; S3n 8.46 -> 8.59). But there is no interval, and the Sprint Sim preregistered verdict is INCONCLUSIVE (p = 0.364, MDE 0.308, `SPRINT-DECISION.md:28`). "Не выигрывает" is stronger than the data allow. | medium | "ошибка команды почти не меняется (8.05 -> 7.88, без интервала; основной тест Sprint Sim: INCONCLUSIVE)". | CONFIRMED problem |
+| 5 | RESEARCHER-BRIEF.ru.md:13 | Heading "Лор вредит." | True against 5 repeats (-7.4%, CI -13.2% to -1.9%) and against placebo (-6.9%, CI -12.6% to -1.5%). Against a single agent it is not shown: -3% (-9% to +3%). The upper bound -2% is close to zero; one model, one seed, one set of 30 lores. | medium | "Лор вредит группе: хуже пяти повторов ...; против одного агента разница не видна (-3%, от -9% до +3%). Одна модель, один набор лоров." | CONFIRMED problem |
+| 6 | RESEARCHER-BRIEF.ru.md:15 | "Модель и так завышает оценки примерно на 16%" | +0.216 log2 = +16% is the geometric mean of estimate/real over single B answers (traits.py rerun: +0.216; group median: +0.204 = +15%). The arithmetic total is flat: sum of estimates / sum of real = 1.004. "Завышает на 16%" without a qualifier reads as total points. | medium | "типичное отношение оценки к правде 1.16 (среднее в log2: +0.22); по сумме очков сдвига нет". | CONFIRMED problem |
+| 7 | RESEARCHER-BRIEF.ru.md:16 | "ошибки лидера и медианы совпадают на 0.95" | 0.95 is a Pearson correlation of per-task errors (recomputed 0.953), not a share of matches. The share of tasks where the leader's number equals the median is 418/450 = 93% (LB) and 421/450 = 94% (LL). | low | "коррелируют на 0.95 (лидер повторил медиану в 93% задач)". | CONFIRMED problem |
+| 8 | RESEARCHER-BRIEF.ru.md:13 | "на 7% хуже (95% интервал: от −13% до −2%)" | Numbers are right. Sign convention is mixed: "7% хуже" is positive wording, the interval is in negative gain. | low | "ошибка выше на 7% (95% интервал: от 2% до 13%)". | CONFIRMED problem |
+| 9 | RESEARCHER-BRIEF.ru.md:13 | "Модель при этом обгоняет простой калькулятор (0.711)." | Tested only for 5 repeats: B 0.627 vs Т1 0.711, +12% (+3% to +20%). Single agent (0.654) and lore group (0.673) vs Т1 were not tested. | low | "Пять повторов обгоняют калькулятор: 0.627 против 0.711, +12% (от +3% до +20%)." | CONFIRMED problem |
+| 10 | RESEARCHER-BRIEF.ru.md:47 | Source row for correlation/Page: `analysis/page.py, DIGEST-2026-12-02.ru.md` | The data are outside ai-lab: `~/Projects/lore-lab/runs/sprint-full-*/sprint_results.json` (4 projects, 400 tickets x 5 variants). Not listed, so the number cannot be traced from the table. | low | Add the data path to the row. | CONFIRMED problem |
+| 11 | analysis/leader-result.md:28 | "This agrees with the earlier finding that 5 agents act like about 1.2 independent voices." | Cross-sample inference: 1.2 is from Sprint Sim (other models, other metric), the leader run is on the 450 tasks. Same-sample value exists: ρ = 0.87, n_eff = 1.11 for B. | medium | Replace with "On these 450 tasks the 5 answers have error correlation 0.87, about 1.1 independent voices." | CONFIRMED problem |
+| 12 | analysis/leader-result.md:27 | "The leader gives no gain and is slightly worse." | Point estimate is worse (0.637 vs 0.627, -1.6%), but the interval -4.8% to +1.4% includes zero. "Slightly worse" is not established for LB. | low | "No gain; the point estimate is 2% worse, the interval includes zero." | CONFIRMED problem |
+| 13 | analysis/prereg-leader-2026-12-02.md:12 | Leader spec: model, no lore, temperature 1.0, one call, 200 chars | Matches `leader.py`, with two undeclared details: `max_tokens=300` (leader.py:52), and the 200 characters are cut after whitespace is collapsed (leader.py:31). Also the prompt asks for the estimate on the last line, but `parse_estimate` takes the first "ОЦЕНКА:"; 145 of 900 leader answers do not end with an "ОЦЕНКА" line. I checked: first and last estimates never differ (0 of 755 multi-estimate answers), so the result does not change. | low | Add a "Deviations / undeclared details" line to leader-result.md. | CONFIRMED problem |
+| 14 | analysis/lit-notes.md:5, :9 | "Каждая строка проверена"; row 1 "Sleep-time compute (Letta, 2025)": VERIFIED | The raw check file `analysis/_verify-raw.md` has MISMATCH for this row; lit-notes changed it to VERIFIED with no note. My fetch: title, first author Kevin Lin, 2025-04-17 and a `letta-ai/sleep-time-compute` code link are on the page, so VERIFIED is defensible. Author affiliations are not on the abs page. The silent change of verdict is the problem. | low | Keep VERIFIED, add "(raw check said MISMATCH: 'Letta' is confirmed only by the letta-ai repo link, not by affiliations)". | CONFIRMED problem |
+| 15 | analysis/oss-pr-draft.md:9 | "открытых PR нет" | No PR links #6651, true. But open PR #5700 (deepanshupal, for #5595, CHANGES_REQUESTED) edits the same line: `([^\n]+)` -> `([^\n]+?)` so that trailing whitespace is dropped from the answer. The issue body and the claimant's comment both mention #5700. The draft never does. The possessive `[^\n]++` here keeps trailing spaces in the answer and cannot be combined with #5700's lazy group: a textual and a behaviour conflict. | medium | Add a paragraph on #5700 to the draft and one sentence to the PR text ("#5700 touches the same pattern; this change keeps current capture behaviour"). | CONFIRMED problem |
+| 16 | analysis/oss-pr-draft.md:14 | "С тех пор нет ни PR, ни новых сообщений ... заявка живёт 7 дней без PR" | Dates are right (comment 2026-11-19, `accepted` label 2026-11-30T02:20Z, CONTRIBUTING.md:96 has the 7-day rule). But the claim says "once it's marked accepted", and CONTRIBUTING.md:50 says to claim after acceptance. Counted from acceptance, only 2 days have passed on 2 Dec; the window ends 7 Dec. The draft presents the claim as stale. | medium | State that the claim window most likely runs to 7 Dec; do not open a PR before that without the claimant's answer. | CONFIRMED problem |
+| 17 | analysis/oss-pr-draft.md:22, :72-113 | "шаблон разрешает это [опустить Agent review] для PR, написанных человеком" | The quote is right (AGENTS.md:297), but it does not apply: the draft itself says the fuzzing and the change were done by the assistant. CONTRIBUTING.md:70 "Note the tooling you used in the PR description" has no human-only exception. The PR text as drafted has no tooling note, so it breaks the project rule if sent as is. The draft flags this but leaves it open. | medium | Add a one-line tooling note and the `### Agent review` section before sending, or rewrite and re-verify the change by hand. | CONFIRMED problem |
+| 18 | analysis/oss-pr-draft.md:16 | "Среди accepted без открытого PR (6651, 6674, 6696, 6640, 6695) у всех есть чья-то заявка" | Partly checked. There are 57 open `accepted` issues, so "only these five have no open PR" is not shown. Issue 6640 has a cross-reference from open PR #3104. 10 open `good first issue` and 0 `help wanted` are correct. | low | Soften to "among the ones I looked at"; recheck 6640. | CONFIRMED problem |
+| 19 | analysis/phd-paths.md:12 | ELLIS: "диплом должен быть европейским" | Page text: "The PhD degree must come from a European institution". This is about the PhD degree that will be awarded, not the applicant's previous diploma. The Russian wording reads as an entry requirement. | medium | "степень PhD должна быть выдана европейским университетом". | CONFIRMED problem |
+| 20 | RESEARCHER-BRIEF.ru.md:11 | 450 TAWOS tasks | 450 task rows, 6 projects x 75 (DM, DNN, EVG, MULE, TIMOB, TISTUD); 6750 answers. | - | - | OK |
+| 21 | RESEARCHER-BRIEF.ru.md:13 | 0.673 vs 0.627 | Recomputed 0.6731 and 0.6269. | - | - | OK |
+| 22 | RESEARCHER-BRIEF.ru.md:13 | -7% [-13%, -2%] | Recomputed gain -7.38%, CI -13.22% to -1.85%. | - | - | OK |
+| 23 | RESEARCHER-BRIEF.ru.md:13 | "Против пустышки результат тот же" | П 0.6298; gain -6.88%, CI -12.61% to -1.51%; rounds to the same. | - | - | OK |
+| 24 | RESEARCHER-BRIEF.ru.md:13 | calculator 0.711 | Т1 0.7110 (Т0 0.7338). | - | - | OK |
+| 25 | RESEARCHER-BRIEF.ru.md:14 | Sprint Sim: 4 projects, correlation 0.76-0.93 | page.py rerun: min 0.76 (S3 r1), max 0.93 (S3n final); 4 projects, 2000 rows. | - | - | OK |
+| 26 | RESEARCHER-BRIEF.ru.md:15 | pessimist and skeptic shift up; exploratory, no correction | traits.py rerun: pessimist +0.160 [+0.122, +0.198], skeptic +0.164 [+0.125, +0.204]; caveat is stated in the brief. | - | - | OK |
+| 27 | RESEARCHER-BRIEF.ru.md:16 | leader -2% (-5% to +1%) | Recomputed -1.64%, CI -4.76% to +1.36%. | - | - | OK |
+| 28 | RESEARCHER-BRIEF.ru.md:16 | preregistered, NO-GO | Prereg mtime 21:28:54, run start 21:29:43, 900 calls with 0 cache hits (no earlier identical leader calls). Lower bound below 0 -> NO-GO by the written rule. Note: the only proof of order is local file times (no git). | - | - | OK |
+| 29 | RESEARCHER-BRIEF.ru.md:23 | arXiv 2606.00820 | The only arXiv id in the brief; present in lit-notes.md:17 and DIGEST:50; the paper exists with that title. | - | - | OK |
+| 30 | RESEARCHER-BRIEF.ru.md:46, :48, :49 | source rows for main run, traits, leader | Files exist and hold the numbers. | - | - | OK |
+| 31 | analysis/leader-result.md:3 | 450 tasks, $0.2795, 100% parsed | 900 rows (450 LB + 450 LL), all with an estimate; cost matches `leader-run.log`. | - | - | OK |
+| 32 | analysis/leader-result.md:7-10 | 0.627 / 0.637 / 0.673 / 0.687 | 0.6269 / 0.6371 / 0.6731 / 0.6874. | - | - | OK |
+| 33 | analysis/leader-result.md:15 | LL vs Л: -2% (-5% to +0%) | -2.13%, CI -4.77% to +0.39%. | - | - | OK |
+| 34 | analysis/leader-result.md:16 | LL vs LB: -8% (-13% to -3%) | -7.89%, CI -13.18% to -2.99%. | - | - | OK |
+| 35 | analysis/leader-result.md:22 | correlation B 0.95, Л 0.96 | 0.953 and 0.964. | - | - | OK |
+| 36 | analysis/leader-result.md:26 | prereg at 21:28:54, run at 21:29:43 | File mtime and log line match. `leader.py` mtime is 21:29:17, after the prereg and before the run. | - | - | OK |
+| 37 | analysis/prereg-leader-2026-12-02.md:7, :14, :16-18, :25-26 | data, metric, missing = 2.0, bootstrap 10000 seed 1, GO rule, 97% guard, $2 cap | All match `leader.py`, `stats.py` (`MISS = 2.0`, `compare` defaults, `main["low"] > 0`) and `--budget 2.0`. | - | - | OK |
+| 38 | analysis/lit-notes.md:10 | MetaGPT, Sirui Hong, 2023 | Fetched: exact title, first author Hong, 2023-08-01. | - | - | OK |
+| 39 | analysis/lit-notes.md:12-13 | Easley & Kleinberg ch. 16; Hegselmann & Krause 2002 | Fetched both pages: "Chapter 16. Information Cascades"; JASSS title and authors match. | - | - | OK |
+| 40 | analysis/lit-notes.md:19-24, :29 | 2606.00820: title, Xiqi Hao, 30 May 2026, GPT-4o, 37%, about 29%, +57% tokens, DeepSeek-V4-Flash and Qwen3-Plus | All in the arXiv abstract (29.3%). Sample sizes and bootstrap details are from the full text, not rechecked. | - | - | OK |
+| 41 | analysis/lit-notes.md:35-37 | 2411.00640: title, Evan Miller, 1 Nov 2024 | Fetched, matches. | - | - | OK |
+| 42 | analysis/oss-pr-draft.md:8-9 | issue title, `accepted`, no `deferred`, no assignee | `gh issue view`: labels [accepted], assignees []. | - | - | OK |
+| 43 | analysis/oss-pr-draft.md:26-32, :159 | branch, commit 3e64f98, 2 files, 39 insertions, 2 deletions, author gorgeri | `git log -1` and `git diff HEAD~1 --stat` match; parent is origin/main 7351a20; only `origin` remote, nothing pushed; `uv.lock` clean. Commit message has no AI attribution. | - | - | OK |
+| 44 | analysis/oss-pr-draft.md:34-39 | old and new regex, Python >= 3.11 | Diff and `pyproject.toml:166` match. | - | - | OK |
+| 45 | analysis/oss-pr-draft.md:41, :93-98 | 400k fuzz: identical except "ANSWER:" + whitespace only | Independent fuzz, 400000 strings: 3639 differences, all of that one kind (old captured whitespace, new no match). | - | - | OK |
+| 46 | analysis/oss-pr-draft.md:49-55 | 40 passed, 40 skipped; 1217 passed, 317 skipped; ruff clean | Rerun: same counts; ruff check and format clean. mypy not rerun. | - | - | OK |
+| 47 | analysis/oss-pr-draft.md:58, :82-83 | cubic time; over 1 s at n=1000, about 9 s at n=2000; new pattern in milliseconds | Old pattern: 0.14 s at n=500, 1.07 s at n=1000 (x7.6 per doubling); issue reports 1.118 s and 8.928 s; new pattern 0.6 ms at n=100000. | - | - | OK |
+| 48 | analysis/oss-pr-draft.md:45 | local uv is old; CONTRIBUTING needs uv >= 0.13.4 | `uv 0.6.9`; CONTRIBUTING.md:103. | - | - | OK |
+| 49 | analysis/phd-paths.md:11 | Warsaw: 26 places, 4 years, exam 40 + interview 40 + proposal 5 + activity 15, minimum 50, B2 English, Polish or English interview, 14.04-21.05.2026, supervisor declaration, Resolution no. 17 | All on the fetched IRK page. Not in the table: the page requires a master's degree (or equivalent). | - | - | OK |
+| 50 | analysis/phd-paths.md:12 | ELLIS: deadline 31.10.2026, interviews Jan-Feb 2027, 2-page letter, CV, transcripts with English translation, 2-3 referees, ELLIS advisor | All on the fetched call page. | - | - | OK |
+
+## Not checked
+
+- KNU row and all lab pages in phd-paths.md (only 2 URLs were spot-checked, as asked).
+- Full-text details of 2606.00820 and 2411.00640 (sample sizes, sections, Table 4).
+- `mypy`, `make check`, `make test` in inspect_ai.
+- "Что моё, а что готовое" in the brief (authorship, not a number). Note: "опыт с памятью" is listed as done, but `analysis/sleep-pilot.md` does not exist yet.
+
+## Resolution (2026-12-02)
+
+| # | Status |
+|---|---|
+| 1, 3, 4, 5, 6, 8, 9, 10 | Fixed. The brief was rewritten: sections А (450 tasks) and Б (Sprint Sim) are separated; it uses the same-sample correlation 0.86–0.87 and n_eff 1.1 (recomputed); the claim about lore is softened; «+16%» is removed; signs are consistent; the source rows were updated. |
+| 2 | Fixed. The brief now says «лор почти не снижает» (0.862 against 0.872); roles are no longer mentioned. |
+| 7 | Fixed. The brief says «коррелируют на 0.95». |
+| 11, 12, 13 | Fixed in leader-result.md. |
+| 14 | Fixed. A note was added to lit-notes.md. |
+| 15, 16, 17, 18 | Fixed. A warning block was added at the top of oss-pr-draft.md. |
+| 19 | Fixed in phd-paths.md. |

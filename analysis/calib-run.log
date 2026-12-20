@@ -1,0 +1,7 @@
+## seed 3 (primary): error raw 0.627, calibrated 0.644, T1 0.773; D = -0.017 [-0.054, +0.022]; calibrated (not fallback) 422/450
+   ordering: raw 0.799, calibrated 0.784
+## seed 2 (replication): error raw 0.596, calibrated 0.645, T1 0.721; D = -0.050 [-0.085, -0.015]; calibrated (not fallback) 424/450
+   ordering: raw 0.794, calibrated 0.775
+## seed 1 (exploratory): error raw 0.635, calibrated 0.617, T1 0.711; D = +0.018 [-0.018, +0.054]; calibrated (not fallback) 414/450
+   ordering: raw 0.797, calibrated 0.778
+H-CAL: NO-GO

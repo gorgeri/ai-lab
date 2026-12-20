@@ -1,0 +1,7 @@
+model answers 789/794
+- model points vs log2(output_tokens): Spearman +0.481 [+0.417, +0.538] (bootstrap 2,000)
+- model points vs log2(turns): Spearman +0.454 [+0.389, +0.512] (bootstrap 2,000)
+- model points vs log2(wall_s): Spearman +0.513 [+0.446, +0.570] (bootstrap 2,000)
+- no-model baseline, task text length vs log2(output tokens): Spearman +0.520
+David's sheet not filled yet
+post-hoc partial Spearman(model points, output tokens | text length) = +0.176; Spearman(model points, text length) = +0.603; n 789

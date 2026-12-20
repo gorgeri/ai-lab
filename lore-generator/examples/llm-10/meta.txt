@@ -1,0 +1,5 @@
+n=10
+role=программист
+seed=1
+mode=llm
+model=deepseek/deepseek-v4.1-flash
